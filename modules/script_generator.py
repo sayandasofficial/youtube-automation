@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+# TODO: Migrate from google.generativeai to google.genai (deprecated)
+
 import os
 import random
 from dataclasses import dataclass

@@ -57,11 +57,10 @@ def run_pipeline() -> Path:
     LOGGER.info("Video created: %s", video_path)
 
     LOGGER.info("Step 6/6: Uploading final short")
-    try:
-        upload_video(video_path, title, hashtags)
-    except Exception as exc:  # noqa: BLE001
-        LOGGER.exception("Upload failed")
-        print(f"Upload error: {exc}")
+    success = upload_video(video_path, title, hashtags)
+    if not success:
+        raise RuntimeError("YouTube upload failed")
+    LOGGER.info("YouTube upload successful")
 
     LOGGER.info("Pipeline complete: %s", video_path)
     return video_path

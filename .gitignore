@@ -5,3 +5,7 @@ output/
 token.pickle
 client_secrets.json
 .DS_Store
+
+# Secrets
+token.txt
+client.txt
